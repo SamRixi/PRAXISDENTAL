@@ -116,3 +116,32 @@ langMenu.addEventListener("click", function(e){
 document.addEventListener("click", closeMenu);
 document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeMenu(); });
 markLang(sel.value);
+
+// ===== Porte de la salle de soin : s'ouvre en haut de page, se ferme quand on descend =====
+(function(){
+  var s = document.getElementById("doorScene"); if (!s) return;
+  var hero = s.closest(".hero");
+  var cur = 0, target = 0, hover = false, raf = null;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function goal(){
+    if (hover) return 1;
+    var p = Math.min(Math.max(window.scrollY / (hero.offsetHeight * 0.55), 0), 1);
+    return 1 - p;
+  }
+  function paint(){ s.style.setProperty("--o", cur.toFixed(4)); }
+  function step(){
+    var d = target - cur;
+    if (Math.abs(d) < 0.001) { cur = target; paint(); raf = null; return; }
+    cur += d * 0.07; paint(); raf = requestAnimationFrame(step);
+  }
+  function update(){
+    target = goal();
+    if (reduce) { cur = target; paint(); } else if (!raf) { raf = requestAnimationFrame(step); }
+  }
+  hero.addEventListener("mouseenter", function(){ hover = true; update(); });
+  hero.addEventListener("mouseleave", function(){ hover = false; update(); });
+  window.addEventListener("scroll", update, {passive: true});
+  window.addEventListener("resize", update);
+  paint();
+  setTimeout(update, 700); // à l'arrivée sur le site, la porte s'ouvre toute seule
+})();

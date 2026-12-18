@@ -127,3 +127,29 @@ h2{margin-bottom:6px}
 #soins .card p{grid-column:2;font-size:.92rem;line-height:1.5}
 @media(max-width:560px){section{padding:28px 0}}
 #soins .card h3{align-self:start;margin-top:2px}
+
+/* ===== Accueil : porte vitrée plein écran (s'ouvre en haut de page, se ferme en descendant) ===== */
+.hero{position:relative;overflow:hidden;min-height:540px;display:flex;align-items:center}
+.hero .wrap{width:100%}
+.doors{--o:0;position:absolute;inset:0;z-index:5;pointer-events:none}
+.door{position:absolute;top:0;bottom:0;width:50.2%;overflow:hidden;background:linear-gradient(135deg,#f5f8f9,#c3cfd3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),0 0 30px rgba(0,0,0,.35)}
+.door::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 2px,rgba(0,0,0,.03) 2px 4px)}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.42) 50%,transparent 64%)}
+.door-l{left:0;transform:translateX(calc(var(--o) * -96%))}
+.door-r{right:0;background:linear-gradient(225deg,#f5f8f9,#c3cfd3);transform:translateX(calc(var(--o) * 96%))}
+.vinyl{position:absolute;top:46%;font-weight:800;letter-spacing:.07em;color:#0f3f46;font-size:clamp(1rem,2.6vw,2.2rem);white-space:nowrap}
+.door-l .vinyl{right:15%}.door-r .vinyl{left:15%}
+.handle{position:absolute;top:33%;height:34%;width:8px;border-radius:4px;background:linear-gradient(90deg,#8d9a9d,#eef3f4,#7f8c8f);box-shadow:1px 3px 6px rgba(0,0,0,.35)}
+.door-l .handle{right:5%}.door-r .handle{left:5%}
+.rail{position:absolute;top:0;left:0;right:0;height:14px;background:linear-gradient(#4a5557,#22292a)}
+.rail::after{content:"";position:absolute;inset:4px 0 auto;height:6px;background:radial-gradient(circle,#a3aeb0 0 2px,transparent 2.6px) 0 0/26px 6px repeat-x;opacity:.75}
+@media(max-width:560px){.hero{min-height:620px}.door-l .dlogo{left:6%;width:40vw;font-size:4.7vw}.door-r .dlogo{right:5%;width:19vw;font-size:2.2vw}.vinyl{font-size:.95rem}}
+
+.dlogo{position:absolute}
+.dlogo img{display:block;width:100%;height:auto}
+.dname{display:block;margin-top:.3em;font-weight:500;letter-spacing:.01em;white-space:nowrap;color:#1b1d1c;text-align:center;line-height:1}
+.dname b{color:#2a8f85;font-weight:500}
+.door-l .dlogo{left:9%;top:50%;transform:translateY(-52%);width:clamp(130px,17vw,230px);font-size:clamp(.95rem,2.05vw,1.65rem)}
+.door-r .dlogo{right:7%;bottom:12%;width:clamp(70px,8.5vw,115px);font-size:clamp(.5rem,1vw,.82rem)}
+@media(max-width:560px){.door-l .dlogo{left:6%;width:40vw;font-size:4.7vw}.door-r .dlogo{right:5%;width:19vw;font-size:2.2vw}}
+@media(max-width:560px){.door-l .dlogo{top:11%;transform:none;left:6%;width:36vw;font-size:4.2vw}.vinyl{top:54%;font-size:.9rem}}
