@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cabinet dentaire Dr Rimouche Merouane</title>
+<meta name="claude:search" content="Site vitrine en français d’un cabinet dentaire à Alger, le cabinet du Dr Rimouche Merouane. On y découvre les soins proposés, les horaires et l’adresse, et on peut appeler ou écrire sur WhatsApp pour prendre rendez-vous. Style clair, bleu et blanc, adapté au mobile. Aussi appelé site de dentiste ou page de clinique dentaire.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="Praxis Dental, Dr Rimouche Merouane"><img class="lg-d" alt="Praxis Dental" src="images/logo-dark.png"><img class="lg-l" alt="" src="images/logo-light.png"><span class="lname"><b>PRAXIS</b>DENTAL</span></a>
+  <nav><a href="#top">Accueil</a><a href="#soins">Nos soins</a><a href="#horaires">Horaires</a><a href="#map">Plan</a><a href="#contact">Contact</a></nav>
+  <div class="hright">
+    <div class="lang">
+      <button type="button" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Langue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span id="langLabel">Français</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <ul id="langMenu" role="listbox" hidden><li role="option" data-v="fr">Français</li><li role="option" data-v="en">English</li><li role="option" data-v="ar">العربية</li></ul>
+      <select id="lang" hidden aria-hidden="true"><option value="fr">Français</option><option value="en">English</option><option value="ar">العربية</option></select>
+    </div>
+    <a class="btn-pill" data-call href="#contact">Prendre RDV</a>
+  </div>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <h1>Des soins dentaires attentifs, dans un cadre rassurant.</h1>
+  <p>Cabinet dentaire du Docteur Rimouche Merouane à Alger. Prévention, soins et esthétique pour toute la famille.</p>
+  <div class="actions">
+    <a class="btn" data-call href="#contact">Prendre rendez-vous</a>
+    <a class="btn alt" data-wa href="#contact">WhatsApp</a>
+  </div>
+  <div class="clock"><span class="dot" id="dot"></span><span>Alger · <b id="time">--:--</b></span><span id="state" style="color:var(--muted)"></span></div>
+</div></div>
+
+<section id="soins"><div class="wrap">
+  <h2>Nos soins</h2>
+  <p class="sub">Une prise en charge complète, expliquée étape par étape.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">🔎</div><h3>Consultation et détartrage</h3><p>Bilan complet, conseils d’hygiène et nettoyage en profondeur.</p></div>
+    <div class="card"><div class="ic">🩹</div><h3>Soins conservateurs</h3><p>Traitement des caries, dévitalisation et restauration de la dent.</p></div>
+    <div class="card"><div class="ic">✨</div><h3>Esthétique</h3><p>Blanchiment et soins pour retrouver un sourire naturel.</p></div>
+    <div class="card"><div class="ic">🦷</div><h3>Prothèses</h3><p>Couronnes, bridges et prothèses adaptés à chaque patient.</p></div>
+    <div class="card"><div class="ic">👶</div><h3>Pédodontie</h3><p>Soins doux pour les enfants, dans un esprit rassurant.</p></div>
+    <div class="card"><div class="ic">🚑</div><h3>Urgences</h3><p>Douleur, dent cassée ou abcès : contactez le cabinet rapidement.</p></div>
+  </div>
+</div></section>
+
+<section id="horaires" style="background:var(--soft)"><div class="wrap two">
+  <div>
+    <h2>Horaires</h2>
+    <p class="sub">Nous vous accueillons du dimanche au jeudi.</p>
+    <table>
+      <tr><td>Dimanche – Jeudi</td><td>09:00 – 17:00</td></tr>
+      <tr><td>Vendredi</td><td>Fermé</td></tr>
+      <tr><td>Samedi</td><td>Sur rendez-vous</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Pourquoi nous choisir</h3>
+    <p>Un accueil chaleureux, des explications claires avant chaque soin et le respect strict des règles d’hygiène et de stérilisation.</p>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap two">
+  <div class="contact">
+    <h2>Nous contacter</h2>
+    <p class="sub">Prenez rendez-vous par téléphone ou sur WhatsApp.</p>
+    <ul>
+      <li>📍 <span data-addr></span></li>
+      <li>📞 <a data-call href="#contact"><span data-phone></span></a></li>
+    </ul>
+    <a class="btn" data-map target="_blank" rel="noopener" href="#contact">Voir sur Google Maps</a>
+  </div>
+  <div class="card">
+    <h3>Demande de rendez-vous</h3>
+    <p style="margin-bottom:12px">Votre message s’ouvre dans WhatsApp, prêt à envoyer.</p>
+    <input id="nom" placeholder="Votre nom" style="width:100%;padding:11px;margin-bottom:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit">
+    <input id="motif" placeholder="Motif (douleur, détartrage…)" style="width:100%;padding:11px;margin-bottom:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit">
+    <button class="btn" id="send" style="cursor:pointer;font:inherit;font-weight:600">Envoyer sur WhatsApp</button>
+  </div>
+</div></section>
+
+<section id="map" style="padding-top:0"><div class="wrap">
+  <h2>Où nous trouver</h2>
+  <p class="sub">Cabinet dentaire Dr Rimouche Merouane, Alger.</p>
+  <div class="map">
+    <iframe title="Carte Google Maps du cabinet" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=36.7237351,3.0480537&amp;z=17&amp;output=embed"></iframe>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© <span id="y"></span> Praxis Dental · Cabinet dentaire Dr Rimouche Merouane · Alger</div></footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

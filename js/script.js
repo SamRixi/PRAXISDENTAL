@@ -1,0 +1,118 @@
+// À MODIFIER : coordonnées réelles du cabinet
+var CONFIG = {
+  phone: "+213 549 53 18 48",
+  whatsapp: "213549531848",
+  address: "Adresse du cabinet, Alger",
+  lat: 36.7237351,
+  lng: 3.0480537
+};
+document.getElementById("y").textContent = new Date().getFullYear();
+// Heure d’Alger + statut ouvert/fermé (horaires à adapter)
+var HOURS = {0:[9,17],1:[9,17],2:[9,17],3:[9,17],4:[9,17]}; // 0 = dimanche
+function tick(){
+  var now = new Date();
+  var parts = new Intl.DateTimeFormat("fr-FR",{timeZone:"Africa/Algiers",hour:"2-digit",minute:"2-digit",hour12:false}).format(now);
+  var wd = new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Algiers",weekday:"short"}).format(now);
+  var day = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[wd];
+  var h = parseInt(parts.slice(0,2),10) + parseInt(parts.slice(3,5),10)/60;
+  var r = HOURS[day];
+  var open = r && h >= r[0] && h < r[1];
+  document.getElementById("time").textContent = parts;
+  document.getElementById("dot").className = "dot " + (open ? "open" : "closed");
+  document.getElementById("state").textContent = open ? tr("Ouvert") : tr("Fermé");
+}
+tick(); setInterval(tick, 30000);
+document.querySelectorAll("[data-phone]").forEach(function(e){e.textContent = CONFIG.phone});
+document.querySelectorAll("[data-addr]").forEach(function(e){e.textContent = CONFIG.address});
+document.querySelectorAll("[data-call]").forEach(function(e){e.href = "tel:" + CONFIG.phone.replace(/\s/g,"")});
+document.querySelectorAll("[data-wa]").forEach(function(e){e.href = "https://wa.me/" + CONFIG.whatsapp});
+document.querySelectorAll("[data-map]").forEach(function(e){e.href = "https://www.google.com/maps?q=" + CONFIG.lat + "," + CONFIG.lng});
+document.getElementById("send").addEventListener("click", function(){
+  var n = document.getElementById("nom").value.trim();
+  var m = document.getElementById("motif").value.trim();
+  var txt = "Bonjour, je souhaite prendre rendez-vous." + (n ? " Nom : " + n + "." : "") + (m ? " Motif : " + m + "." : "");
+  window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(txt), "_blank");
+});
+
+// ===== Langues : français / English / العربية =====
+var DICT = {
+"Accueil":["Home","الرئيسية"],"Nos soins":["Our care","علاجاتنا"],"Horaires":["Hours","أوقات العمل"],"Plan":["Map","الموقع"],"Contact":["Contact","اتصل بنا"],
+"Prendre RDV":["Book now","احجز موعدًا"],"Prendre rendez-vous":["Book an appointment","احجز موعدًا"],
+"Des soins dentaires attentifs, dans un cadre rassurant.":["Attentive dental care in a reassuring setting.","رعاية أسنان دقيقة في جوّ مريح."],
+"Cabinet dentaire du Docteur Rimouche Merouane à Alger. Prévention, soins et esthétique pour toute la famille.":["Dental practice of Dr Rimouche Merouane in Algiers. Prevention, care and aesthetics for the whole family.","عيادة الدكتور ريموش مروان لطب الأسنان بالجزائر العاصمة. وقاية وعلاج وتجميل لكل العائلة."],
+"Nos soins":["Our care","علاجاتنا"],
+"Une prise en charge complète, expliquée étape par étape.":["Complete care, explained step by step.","رعاية شاملة مع شرح كل خطوة."],
+"Consultation et détartrage":["Check-up and scaling","الفحص وتنظيف الأسنان"],
+"Bilan complet, conseils d’hygiène et nettoyage en profondeur.":["Full check-up, hygiene advice and deep cleaning.","فحص كامل ونصائح للنظافة وتنظيف عميق."],
+"Soins conservateurs":["Restorative care","العلاج التحفظي"],
+"Traitement des caries, dévitalisation et restauration de la dent.":["Cavity treatment, root canals and tooth restoration.","علاج التسوس وعلاج العصب وترميم السن."],
+"Esthétique":["Aesthetics","التجميل"],
+"Blanchiment et soins pour retrouver un sourire naturel.":["Whitening and care to bring back a natural smile.","تبييض وعلاجات لابتسامة طبيعية."],
+"Prothèses":["Prosthetics","التركيبات"],
+"Couronnes, bridges et prothèses adaptés à chaque patient.":["Crowns, bridges and prostheses tailored to each patient.","تيجان وجسور وتركيبات مناسبة لكل مريض."],
+"Pédodontie":["Paediatric dentistry","طب أسنان الأطفال"],
+"Soins doux pour les enfants, dans un esprit rassurant.":["Gentle care for children in a reassuring atmosphere.","علاج لطيف للأطفال في جوّ مطمئن."],
+"Urgences":["Emergencies","الحالات المستعجلة"],
+"Douleur, dent cassée ou abcès : contactez le cabinet rapidement.":["Pain, broken tooth or abscess: contact the practice quickly.","ألم أو سن مكسور أو خراج: اتصلوا بالعيادة بسرعة."],
+"Nous vous accueillons du dimanche au jeudi.":["We welcome you from Sunday to Thursday.","نستقبلكم من الأحد إلى الخميس."],
+"Dimanche – Jeudi":["Sunday – Thursday","الأحد – الخميس"],"Vendredi":["Friday","الجمعة"],"Samedi":["Saturday","السبت"],"Fermé":["Closed","مغلق"],"Sur rendez-vous":["By appointment","بموعد"],"Ouvert":["Open","مفتوح"],
+"Pourquoi nous choisir":["Why choose us","لماذا نحن"],
+"Un accueil chaleureux, des explications claires avant chaque soin et le respect strict des règles d’hygiène et de stérilisation.":["A warm welcome, clear explanations before each treatment and strict hygiene and sterilisation standards.","استقبال دافئ وشرح واضح قبل كل علاج والتزام صارم بقواعد النظافة والتعقيم."],
+"Nous contacter":["Contact us","اتصل بنا"],
+"Prenez rendez-vous par téléphone ou sur WhatsApp.":["Book by phone or on WhatsApp.","احجزوا موعدًا عبر الهاتف أو واتساب."],
+"Voir sur Google Maps":["View on Google Maps","عرض على خرائط جوجل"],
+"Demande de rendez-vous":["Appointment request","طلب موعد"],
+"Votre message s’ouvre dans WhatsApp, prêt à envoyer.":["Your message opens in WhatsApp, ready to send.","تُفتح رسالتكم في واتساب جاهزة للإرسال."],
+"Envoyer sur WhatsApp":["Send on WhatsApp","إرسال عبر واتساب"],
+"Où nous trouver":["Find us","أين نحن"],
+"Cabinet dentaire Dr Rimouche Merouane, Alger.":["Dental practice of Dr Rimouche Merouane, Algiers.","عيادة الدكتور ريموش مروان لطب الأسنان، الجزائر العاصمة."]
+};
+var PH = {"Votre nom":["Your name","اسمكم"],"Motif (douleur, détartrage…)":["Reason (pain, scaling…)","السبب (ألم، تنظيف…)"]};
+var LANG = "fr";
+function tr(s){var e = (typeof DICT!=="undefined" && DICT) ? DICT[s] : null; return (LANG==="en"&&e) ? e[0] : (LANG==="ar"&&e) ? e[1] : s;}
+function applyLang(l){
+  LANG = l;
+  document.documentElement.lang = l;
+  document.documentElement.dir = l==="ar" ? "rtl" : "ltr";
+  document.querySelectorAll("nav a,.hero h1,.hero p,.hero .btn,.btn-pill,h2,.sub,.card h3,.card p,td,#send,.contact .btn").forEach(function(el){
+    if(!el.dataset.fr) el.dataset.fr = el.textContent.trim();
+    el.textContent = tr(el.dataset.fr);
+  });
+  [["nom"],["motif"]].forEach(function(p){
+    var el = document.getElementById(p[0]);
+    if(!el.dataset.fr) el.dataset.fr = el.placeholder;
+    var e = PH[el.dataset.fr]; el.placeholder = (l==="en"&&e)?e[0]:(l==="ar"&&e)?e[1]:el.dataset.fr;
+  });
+  tick();
+}
+var sel = document.getElementById("lang");
+sel.addEventListener("change", function(){
+  applyLang(sel.value);
+  try{ localStorage.setItem("lang", sel.value); }catch(e){}
+});
+try{ var saved = localStorage.getItem("lang"); if(saved){ sel.value = saved; applyLang(saved); } }catch(e){}
+
+// ===== Menu de langue personnalisé =====
+var langBtn = document.getElementById("langBtn"), langMenu = document.getElementById("langMenu");
+var NAMES = {fr:"Français", en:"English", ar:"العربية"};
+function markLang(v){
+  document.getElementById("langLabel").textContent = NAMES[v];
+  langMenu.querySelectorAll("li").forEach(function(li){ li.setAttribute("aria-selected", li.dataset.v===v ? "true" : "false"); });
+}
+function closeMenu(){ langMenu.hidden = true; langBtn.setAttribute("aria-expanded","false"); }
+langBtn.addEventListener("click", function(e){
+  e.stopPropagation();
+  var open = langMenu.hidden;
+  langMenu.hidden = !open;
+  langBtn.setAttribute("aria-expanded", open ? "true" : "false");
+});
+langMenu.addEventListener("click", function(e){
+  var li = e.target.closest("li"); if(!li) return;
+  sel.value = li.dataset.v;
+  sel.dispatchEvent(new Event("change"));
+  markLang(li.dataset.v);
+  closeMenu();
+});
+document.addEventListener("click", closeMenu);
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeMenu(); });
+markLang(sel.value);

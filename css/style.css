@@ -1,0 +1,129 @@
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f7faf9;--surface:#ffffff;--text:#1b1d1c;--muted:#5d6a68;--brand:#2a9488;--brand-ink:#ffffff;--soft:#e6f3f1;--line:#d9e6e3;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#101312;--surface:#1a1e1d;--text:#eaf2f0;--muted:#9fb0ad;--brand:#3fb8a8;--brand-ink:#08201c;--soft:#1c2a28;--line:#2a3533;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#101312;--surface:#1a1e1d;--text:#eaf2f0;--muted:#9fb0ad;--brand:#3fb8a8;--brand-ink:#08201c;--soft:#1c2a28;--line:#2a3533;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--surface);border-bottom:1px solid var(--line);z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-weight:700;color:var(--brand);text-decoration:none;font-size:1.05rem}
+nav a{color:var(--text);text-decoration:none;margin-left:18px;font-size:.95rem}
+nav a:hover{color:var(--brand)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{height:54px;width:auto;display:block}.lg-l{display:none!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lg-d{display:none!important}:root:not([data-theme="light"]) .lg-l{display:block!important}}
+:root[data-theme="dark"] .lg-d{display:none!important}:root[data-theme="dark"] .lg-l{display:block!important}
+.clock{margin-top:22px;display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.95rem}
+.clock b{font-size:1.1rem;font-variant-numeric:tabular-nums}
+.dot{width:10px;height:10px;border-radius:50%;background:#9aa7ad}
+.dot.open{background:#2fa84f}.dot.closed{background:#d6453d}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;border:2px solid var(--brand)}
+.btn.alt{background:transparent;color:var(--brand)}
+.hero{padding:72px 0 56px;background:linear-gradient(180deg,var(--soft),var(--bg))}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:0 0 14px}
+.hero p{max-width:560px;color:var(--muted);font-size:1.1rem;margin:0 0 26px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:56px 0}
+h2{font-size:1.7rem;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card .ic{font-size:1.7rem}
+.card h3{margin:8px 0 4px;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+table{width:100%;border-collapse:collapse}
+td{padding:9px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:end;color:var(--muted)}
+.contact li{margin-bottom:10px;list-style:none}
+.contact ul{padding:0;margin:0 0 18px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.9rem;text-align:center}
+
+
+.map{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft)}
+.map iframe{display:block;width:100%;height:380px;border:0}
+@media(max-width:560px){.map iframe{height:300px}}
+
+.lname{font-size:1.15rem;letter-spacing:.5px;font-weight:500;color:var(--text);line-height:1}
+.lname b{color:#289a8c;font-weight:600}
+@media(max-width:380px){.lname{font-size:1rem}}
+
+/* ===== En-tête et accueil façon clinique (teal) ===== */
+header{border-bottom:3px solid #2f9e92!important;background:linear-gradient(90deg,#171918,#262b2a);border-bottom:0;color:#fff}
+header .wrap{max-width:1000px;gap:16px;height:76px}
+:root header .logo .lg-l{display:block!important}
+:root header .logo .lg-d{display:none!important}
+.lname{color:#fff}.lname b{color:#3fc0ae}
+nav{flex:1;display:flex;justify-content:center;gap:4px}
+nav a{color:#fff;margin:0;padding:8px 14px;border-radius:999px;font-weight:500}
+nav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.hright{display:flex;align-items:center;gap:12px}
+.lang{display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:8px 12px;color:#fff;cursor:pointer}
+.lang select{background:transparent;border:0;color:#fff;font:inherit;font-weight:600;cursor:pointer;outline:0}
+.lang option{color:#12303d}
+.btn-pill{background:#2f9e92;color:#fff;padding:11px 22px;border-radius:999px;font-weight:700;text-decoration:none;white-space:nowrap}
+.btn-pill:hover{background:#3ab5a6}
+.hero{background:radial-gradient(circle at 85% 20%,rgba(47,158,146,.38),transparent 45%),linear-gradient(135deg,#151716,#262b2a);color:#fff;padding:88px 0 72px}
+.hero p{color:rgba(255,255,255,.86)}
+.hero .btn{background:#2f9e92;color:#fff;border-color:#2f9e92}
+.hero .btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.clock{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.clock #state{color:rgba(255,255,255,.85)!important}
+@media(max-width:860px){nav{display:none}.hright{margin-inline-start:auto}}
+@media(max-width:480px){.btn-pill{padding:9px 14px;font-size:.9rem}.lname{display:none}.lang{padding:7px 9px}}
+[dir="rtl"] body{font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
+
+h2::after{content:"";display:block;width:44px;height:4px;border-radius:4px;background:var(--brand);margin-top:8px}
+.card{border-top:3px solid var(--brand)}
+.nav a:hover,nav a:hover{background:rgba(47,158,146,.28)}
+
+/* ===== Sélecteur de langue personnalisé ===== */
+.lang{position:relative;border:0;padding:0;cursor:default}
+#langBtn{display:flex;align-items:center;gap:8px;background:transparent;color:#fff;font:inherit;font-weight:600;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:9px 14px;cursor:pointer}
+#langBtn:hover,#langBtn[aria-expanded="true"]{border-color:#2f9e92;background:rgba(47,158,146,.18)}
+#langBtn svg:last-child{transition:transform .15s}
+#langBtn[aria-expanded="true"] svg:last-child{transform:rotate(180deg)}
+#langMenu{position:absolute;top:calc(100% + 10px);inset-inline-end:0;min-width:160px;margin:0;padding:6px;list-style:none;background:#1a1e1d;border:1px solid rgba(47,158,146,.55);border-radius:14px;box-shadow:0 12px 28px rgba(0,0,0,.4);z-index:50}
+#langMenu[hidden]{display:none}
+#langMenu li{padding:10px 14px;border-radius:10px;color:#eaf2f0;font-weight:500;cursor:pointer}
+#langMenu li:hover{background:rgba(47,158,146,.3)}
+#langMenu li[aria-selected="true"]{background:#2f9e92;color:#fff;font-weight:700}
+@media(max-width:480px){#langBtn{padding:8px 10px}#langLabel{display:none}}
+
+/* Les liens du menu amènent en haut de la section, sous l’en-tête fixe */
+html{scroll-padding-top:80px}
+
+nav a{white-space:nowrap;padding:8px 12px}
+nav{gap:2px}
+.contact a:not(.btn){color:var(--brand);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* ===== Nos soins : grille équilibrée 3 x 2 ===== */
+#soins .grid{grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){#soins .grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){#soins .grid{grid-template-columns:1fr}}
+#soins .card{display:flex;flex-direction:column;gap:6px;padding:26px;transition:transform .15s,box-shadow .15s}
+#soins .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.14)}
+#soins .card .ic{width:54px;height:54px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:1.6rem;margin-bottom:6px}
+#soins .card h3{margin:0;font-size:1.1rem}
+#soins .card p{line-height:1.55}
+#soins .card .ic{background:rgba(47,158,146,.22)}
+
+/* ===== Sections compactes : chaque section tient dans un écran ===== */
+html{scroll-padding-top:79px}
+section{padding:36px 0}
+#map{padding-top:0}
+h2{margin-bottom:6px}
+.sub{margin-bottom:20px}
+#soins .grid{gap:14px}
+#soins .card{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;align-items:start;padding:18px 20px}
+#soins .card .ic{grid-row:1 / span 2;width:46px;height:46px;margin:0;font-size:1.4rem}
+#soins .card h3{grid-column:2;align-self:end;font-size:1.02rem}
+#soins .card p{grid-column:2;font-size:.92rem;line-height:1.5}
+@media(max-width:560px){section{padding:28px 0}}
+#soins .card h3{align-self:start;margin-top:2px}
