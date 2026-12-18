@@ -8,7 +8,7 @@ var CONFIG = {
 };
 document.getElementById("y").textContent = new Date().getFullYear();
 // Heure d’Alger + statut ouvert/fermé (horaires à adapter)
-var HOURS = {0:[9,17],1:[9,17],2:[9,17],3:[9,17],4:[9,17]}; // 0 = dimanche
+var HOURS = {6:[9,22],0:[9,22],1:[9,22],2:[9,22],3:[9,22],4:[12,18]}; // 0 = dimanche, 4 = jeudi, 5 = vendredi (fermé)
 function tick(){
   var now = new Date();
   var parts = new Intl.DateTimeFormat("fr-FR",{timeZone:"Africa/Algiers",hour:"2-digit",minute:"2-digit",hour12:false}).format(now);
@@ -54,8 +54,8 @@ var DICT = {
 "Soins doux pour les enfants, dans un esprit rassurant.":["Gentle care for children in a reassuring atmosphere.","علاج لطيف للأطفال في جوّ مطمئن."],
 "Urgences":["Emergencies","الحالات المستعجلة"],
 "Douleur, dent cassée ou abcès : contactez le cabinet rapidement.":["Pain, broken tooth or abscess: contact the practice quickly.","ألم أو سن مكسور أو خراج: اتصلوا بالعيادة بسرعة."],
-"Nous vous accueillons du dimanche au jeudi.":["We welcome you from Sunday to Thursday.","نستقبلكم من الأحد إلى الخميس."],
-"Dimanche – Jeudi":["Sunday – Thursday","الأحد – الخميس"],"Vendredi":["Friday","الجمعة"],"Samedi":["Saturday","السبت"],"Fermé":["Closed","مغلق"],"Sur rendez-vous":["By appointment","بموعد"],"Ouvert":["Open","مفتوح"],
+"Nous vous accueillons du samedi au mercredi, et le jeudi après-midi.":["We welcome you from Saturday to Wednesday, and on Thursday afternoon.","نستقبلكم من السبت إلى الأربعاء، وبعد ظهر الخميس."],
+"Samedi – Mercredi":["Saturday – Wednesday","السبت – الأربعاء"],"Jeudi":["Thursday","الخميس"],"Vendredi":["Friday","الجمعة"],"Samedi":["Saturday","السبت"],"Fermé":["Closed","مغلق"],"Sur rendez-vous":["By appointment","بموعد"],"Ouvert":["Open","مفتوح"],
 "Pourquoi nous choisir":["Why choose us","لماذا نحن"],
 "Un accueil chaleureux, des explications claires avant chaque soin et le respect strict des règles d’hygiène et de stérilisation.":["A warm welcome, clear explanations before each treatment and strict hygiene and sterilisation standards.","استقبال دافئ وشرح واضح قبل كل علاج والتزام صارم بقواعد النظافة والتعقيم."],
 "Nous contacter":["Contact us","اتصل بنا"],
