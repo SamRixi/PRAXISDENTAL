@@ -2,7 +2,7 @@
 var CONFIG = {
   phone: "+213 549 53 18 48",
   whatsapp: "213549531848",
-  address: "Adresse du cabinet, Alger",
+  address: "Lotissement Gigot, Birkhadem, Alger, Algérie",
   lat: 36.7237351,
   lng: 3.0480537
 };
