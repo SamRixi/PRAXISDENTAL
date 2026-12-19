@@ -36,6 +36,7 @@ document.getElementById("send").addEventListener("click", function(){
   window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(txt), "_blank");
 });
 
+
 // ===== Langues : français / English / العربية =====
 var DICT = {
 "Accueil":["Home","الرئيسية"],"Nos soins":["Our care","علاجاتنا"],"Horaires":["Hours","أوقات العمل"],"Plan":["Map","الموقع"],"Contact":["Contact","اتصل بنا"],
@@ -80,7 +81,29 @@ var DICT = {
 "Cabinet dentaire du Docteur Rimouche Merouane, à Birkhadem (Alger).":["Dental practice of Dr Rimouche Merouane, in Birkhadem (Algiers).","عيادة الدكتور ريموش مروان لطب الأسنان، في بئر خادم (الجزائر العاصمة)."],
 "Soins dentaires, esthétique, chirurgie, implants, orthodontie et prothèses, expliqués étape par étape.":["Dental care, aesthetics, surgery, implants, orthodontics and prostheses, explained step by step.","علاج الأسنان والتجميل والجراحة والزراعة والتقويم والتركيبات، مع شرح كل خطوة."],
 "Résultats : couronnes en zircone":["Results: zirconia crowns","نتائج: تيجان الزيركون"],
-"Résultats variables selon les patients.":["Results vary from patient to patient.","تختلف النتائج من مريض إلى آخر."]
+"Résultats variables selon les patients.":["Results vary from patient to patient.","تختلف النتائج من مريض إلى آخر."],
+"Remplissez ce formulaire : le cabinet vous confirme l’heure.":["Fill in this form: the practice will confirm your time.","املؤوا هذا النموذج وسيؤكد لكم المكتب الموعد."],
+"Nom et prénom":["Full name","الاسم واللقب"],
+"Téléphone":["Phone","الهاتف"],
+"Type de soin":["Type of care","نوع العلاج"],
+"Consultation":["Consultation","فحص"],
+"Douleur / urgence":["Pain / emergency","ألم / استعجال"],
+"Autre":["Other","أخرى"],
+"Date souhaitée":["Preferred date","التاريخ المفضل"],
+"Moment de la journée":["Time of day","وقت اليوم"],
+"Peu importe":["Any time","لا يهم"],
+"Matin":["Morning","صباحًا"],
+"Après-midi":["Afternoon","بعد الظهر"],
+"C’est ma première visite":["This is my first visit","هذه زيارتي الأولى"],
+"Précisions (facultatif)":["Details (optional)","تفاصيل (اختياري)"],
+"Ex. douleur en bas à droite depuis 3 jours":["E.g. pain at the bottom right for 3 days","مثال: ألم في الجهة السفلية اليمنى منذ 3 أيام"],
+"Envoyer la demande":["Send request","إرسال الطلب"],
+"Vos informations servent uniquement à gérer votre rendez-vous.":["Your information is only used to manage your appointment.","تُستعمل معلوماتكم فقط لتسيير موعدكم."],
+"Demande enregistrée ! Le cabinet vous contactera pour confirmer l’heure.":["Request saved! The practice will contact you to confirm the time.","تم تسجيل الطلب! سيتصل بكم المكتب لتأكيد الموعد."],
+"Impossible d’enregistrer la demande pour le moment. Envoyez-la par WhatsApp.":["Could not save your request right now. Please send it by WhatsApp.","تعذّر تسجيل الطلب حاليًا. أرسلوه عبر واتساب."],
+"Vérifiez votre nom et votre téléphone.":["Please check your name and phone number.","تحققوا من الاسم ورقم الهاتف."],
+"Confirmer aussi par WhatsApp":["Also confirm on WhatsApp","أكّدوا أيضًا عبر واتساب"],
+"Envoyer par WhatsApp":["Send on WhatsApp","إرسال عبر واتساب"]
 };
 var PH = {"Votre nom":["Your name","اسمكم"],"Motif (douleur, détartrage…)":["Reason (pain, scaling…)","السبب (ألم، تنظيف…)"]};
 var LANG = "fr";
