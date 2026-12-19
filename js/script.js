@@ -4,7 +4,9 @@ var CONFIG = {
   whatsapp: "213549531848",
   address: "Lotissement Gigot, Birkhadem, Alger, Algérie",
   lat: 36.7237351,
-  lng: 3.0480537
+  lng: 3.0480537,
+  // Fiche Google Maps du cabinet (ouvre le vrai établissement, pas un simple point)
+  mapUrl: "https://www.google.com/maps/place/Cabinet+dentaire+Docteur+Rimouche+Merouane/@36.7237394,3.0454788,17z/data=!4m6!3m5!1s0x128fad4e0e08b7b7:0xecd8d55108d127b2!8m2!3d36.7237351!4d3.0480537!16s%2Fg%2F11qnvlp35m"
 };
 document.getElementById("y").textContent = new Date().getFullYear();
 // Heure d’Alger + statut ouvert/fermé (horaires à adapter)
@@ -26,7 +28,7 @@ document.querySelectorAll("[data-phone]").forEach(function(e){e.textContent = CO
 document.querySelectorAll("[data-addr]").forEach(function(e){e.textContent = CONFIG.address});
 document.querySelectorAll("[data-call]").forEach(function(e){e.href = "tel:" + CONFIG.phone.replace(/\s/g,"")});
 document.querySelectorAll("[data-wa]").forEach(function(e){e.href = "https://wa.me/" + CONFIG.whatsapp});
-document.querySelectorAll("[data-map]").forEach(function(e){e.href = "https://www.google.com/maps?q=" + CONFIG.lat + "," + CONFIG.lng});
+document.querySelectorAll("[data-map]").forEach(function(e){e.href = CONFIG.mapUrl});
 document.getElementById("send").addEventListener("click", function(){
   var n = document.getElementById("nom").value.trim();
   var m = document.getElementById("motif").value.trim();
