@@ -67,7 +67,15 @@ var DICT = {
 "Votre message s’ouvre dans WhatsApp, prêt à envoyer.":["Your message opens in WhatsApp, ready to send.","تُفتح رسالتكم في واتساب جاهزة للإرسال."],
 "Envoyer sur WhatsApp":["Send on WhatsApp","إرسال عبر واتساب"],
 "Où nous trouver":["Find us","أين نحن"],
-"Cabinet dentaire Dr Rimouche Merouane, Alger.":["Dental practice of Dr Rimouche Merouane, Algiers.","عيادة الدكتور ريموش مروان لطب الأسنان، الجزائر العاصمة."]
+"Cabinet dentaire Dr Rimouche Merouane, Alger.":["Dental practice of Dr Rimouche Merouane, Algiers.","عيادة الدكتور ريموش مروان لطب الأسنان، الجزائر العاصمة."],
+"Soins dentaires":["Dental care","علاج الأسنان"],"Caries, dévitalisation et restauration de la dent.":["Cavities, root canals and tooth restoration.","علاج التسوس وعلاج العصب وترميم السن."],
+"Nettoyage en profondeur pour des gencives saines.":["Deep cleaning for healthy gums.","تنظيف عميق للحفاظ على لثة سليمة."],
+"Blanchiment":["Whitening","تبييض الأسنان"],"Un sourire plus éclatant, sans abîmer l’émail.":["A brighter smile without damaging the enamel.","ابتسامة أكثر إشراقًا دون الإضرار بالمينا."],
+"Esthétique dentaire":["Cosmetic dentistry","تجميل الأسنان"],"Retrouvez un sourire harmonieux et naturel.":["Get a harmonious, natural-looking smile.","استعيدوا ابتسامة متناسقة وطبيعية."],
+"Chirurgies dentaires":["Dental surgery","جراحة الأسنان"],"Interventions chirurgicales réalisées avec soin.":["Surgical procedures carried out with care.","تدخلات جراحية تُجرى بعناية."],
+"ODF (orthodontie)":["Orthodontics (ODF)","تقويم الأسنان (ODF)"],"Aligner les dents pour un sourire droit et une bonne mastication.":["Aligning teeth for a straight smile and a good bite.","تصفيف الأسنان لابتسامة مستقيمة ومضغ سليم."],
+"Implants dentaires":["Dental implants","زراعة الأسنان"],"Remplacer une ou plusieurs dents de façon durable et naturelle.":["Replace one or several teeth in a lasting, natural way.","تعويض سن أو عدة أسنان بشكل دائم وطبيعي."],
+"Prothèses fixes et amovibles":["Fixed and removable prostheses","التركيبات الثابتة والمتحركة"],"Couronnes en zircone, bridges et prothèses amovibles sur mesure.":["Zirconia crowns, bridges and removable prostheses made to measure.","تيجان زيركون وجسور وتركيبات متحركة حسب الحاجة."]
 };
 var PH = {"Votre nom":["Your name","اسمكم"],"Motif (douleur, détartrage…)":["Reason (pain, scaling…)","السبب (ألم، تنظيف…)"]};
 var LANG = "fr";
@@ -76,7 +84,7 @@ function applyLang(l){
   LANG = l;
   document.documentElement.lang = l;
   document.documentElement.dir = l==="ar" ? "rtl" : "ltr";
-  document.querySelectorAll("nav a,.hero h1,.hero p,.hero .btn,.btn-pill,h2,.sub,.card h3,.card p,td,#send,.contact .btn").forEach(function(el){
+  document.querySelectorAll("nav a,.hero h1,.hero p,.hero .btn,.btn-pill,h2,.sub,.card h3,.card p,.scard h3,.scard p,td,#send,.contact .btn").forEach(function(el){
     if(!el.dataset.fr) el.dataset.fr = el.textContent.trim();
     el.textContent = tr(el.dataset.fr);
   });
@@ -146,4 +154,22 @@ markLang(sel.value);
   window.addEventListener("resize", update);
   paint();
   setTimeout(update, 700); // à l'arrivée sur le site, la porte s'ouvre toute seule
+})();
+
+// ===== Carrousel des soins =====
+(function(){
+  var row = document.getElementById("soinsRow"); if (!row) return;
+  function go(dir){
+    var card = row.querySelector(".scard");
+    var rtl = document.documentElement.dir === "rtl";
+    row.scrollBy({left: dir * (card.offsetWidth + 16) * (rtl ? -1 : 1), behavior: "smooth"});
+  }
+  document.querySelector(".cbtn.prev").addEventListener("click", function(){ go(-1); });
+  document.querySelector(".cbtn.next").addEventListener("click", function(){ go(1); });
+  row.querySelectorAll(".go").forEach(function(a){
+    a.addEventListener("click", function(){
+      var m = document.getElementById("motif");
+      if (m && !m.value) m.value = a.dataset.service;
+    });
+  });
 })();
