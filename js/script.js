@@ -75,7 +75,12 @@ var DICT = {
 "Chirurgies dentaires":["Dental surgery","جراحة الأسنان"],"Interventions chirurgicales réalisées avec soin.":["Surgical procedures carried out with care.","تدخلات جراحية تُجرى بعناية."],
 "ODF (orthodontie)":["Orthodontics (ODF)","تقويم الأسنان (ODF)"],"Aligner les dents pour un sourire droit et une bonne mastication.":["Aligning teeth for a straight smile and a good bite.","تصفيف الأسنان لابتسامة مستقيمة ومضغ سليم."],
 "Implants dentaires":["Dental implants","زراعة الأسنان"],"Remplacer une ou plusieurs dents de façon durable et naturelle.":["Replace one or several teeth in a lasting, natural way.","تعويض سن أو عدة أسنان بشكل دائم وطبيعي."],
-"Prothèses fixes et amovibles":["Fixed and removable prostheses","التركيبات الثابتة والمتحركة"],"Couronnes en zircone, bridges et prothèses amovibles sur mesure.":["Zirconia crowns, bridges and removable prostheses made to measure.","تيجان زيركون وجسور وتركيبات متحركة حسب الحاجة."]
+"Prothèses fixes et amovibles":["Fixed and removable prostheses","التركيبات الثابتة والمتحركة"],"Couronnes en zircone, bridges et prothèses amovibles sur mesure.":["Zirconia crowns, bridges and removable prostheses made to measure.","تيجان زيركون وجسور وتركيبات متحركة حسب الحاجة."],
+"Le cabinet":["The practice","العيادة"],
+"Cabinet dentaire du Docteur Rimouche Merouane, à Birkhadem (Alger).":["Dental practice of Dr Rimouche Merouane, in Birkhadem (Algiers).","عيادة الدكتور ريموش مروان لطب الأسنان، في بئر خادم (الجزائر العاصمة)."],
+"Soins dentaires, esthétique, chirurgie, implants, orthodontie et prothèses, expliqués étape par étape.":["Dental care, aesthetics, surgery, implants, orthodontics and prostheses, explained step by step.","علاج الأسنان والتجميل والجراحة والزراعة والتقويم والتركيبات، مع شرح كل خطوة."],
+"Résultats : couronnes en zircone":["Results: zirconia crowns","نتائج: تيجان الزيركون"],
+"Résultats variables selon les patients.":["Results vary from patient to patient.","تختلف النتائج من مريض إلى آخر."]
 };
 var PH = {"Votre nom":["Your name","اسمكم"],"Motif (douleur, détartrage…)":["Reason (pain, scaling…)","السبب (ألم، تنظيف…)"]};
 var LANG = "fr";
@@ -84,7 +89,7 @@ function applyLang(l){
   LANG = l;
   document.documentElement.lang = l;
   document.documentElement.dir = l==="ar" ? "rtl" : "ltr";
-  document.querySelectorAll("nav a,.hero h1,.hero p,.hero .btn,.btn-pill,h2,.sub,.card h3,.card p,.scard h3,.scard p,td,#send,.contact .btn").forEach(function(el){
+  document.querySelectorAll("nav a,.hero h1,.hero p,.hero .btn,.btn-pill,h2,.sub,.card h3,.card p,.scard h3,.scard p,#cabinet p,#cabinet .btn,td,#send,.contact .btn").forEach(function(el){
     if(!el.dataset.fr) el.dataset.fr = el.textContent.trim();
     el.textContent = tr(el.dataset.fr);
   });
