@@ -157,7 +157,7 @@ h2{margin-bottom:6px}
 /* ===== Badge heure / ouvert-fermé : dans l'en-tête, juste après le logo ===== */
 header .clock{margin:0;padding:6px 12px;gap:8px;font-size:.86rem;white-space:nowrap;flex:none}
 header .clock b{font-size:1rem}
-header .clock{transform:translateX(-30px)}
+
 @media(max-width:1260px){header .clock .city{display:none}}
 @media(max-width:1000px){header .clock{padding:5px 10px;font-size:.8rem}nav a{padding:8px 9px;font-size:.92rem}}
 @media(max-width:860px){header .wrap{gap:10px}}
