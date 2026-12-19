@@ -56,7 +56,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 
 /* ===== En-tête et accueil façon clinique (teal) ===== */
 header{border-bottom:3px solid #2f9e92!important;background:linear-gradient(90deg,#171918,#262b2a);border-bottom:0;color:#fff}
-header .wrap{max-width:1000px;gap:16px;height:76px}
+header .wrap{max-width:1180px;gap:16px;height:76px}
 :root header .logo .lg-l{display:block!important}
 :root header .logo .lg-d{display:none!important}
 .lname{color:#fff}.lname b{color:#3fc0ae}
@@ -153,3 +153,14 @@ h2{margin-bottom:6px}
 .door-r .dlogo{right:7%;bottom:12%;width:clamp(70px,8.5vw,115px);font-size:clamp(.5rem,1vw,.82rem)}
 @media(max-width:560px){.door-l .dlogo{left:6%;width:40vw;font-size:4.7vw}.door-r .dlogo{right:5%;width:19vw;font-size:2.2vw}}
 @media(max-width:560px){.door-l .dlogo{top:11%;transform:none;left:6%;width:36vw;font-size:4.2vw}.vinyl{top:54%;font-size:.9rem}}
+
+/* ===== Badge heure / ouvert-fermé : dans l'en-tête, juste après le logo ===== */
+header .clock{margin:0;padding:6px 12px;gap:8px;font-size:.86rem;white-space:nowrap;flex:none}
+header .clock b{font-size:1rem}
+header .clock{transform:translateX(-30px)}
+@media(max-width:1260px){header .clock .city{display:none}}
+@media(max-width:1000px){header .clock{padding:5px 10px;font-size:.8rem}nav a{padding:8px 9px;font-size:.92rem}}
+@media(max-width:860px){header .wrap{gap:10px}}
+@media(max-width:480px){header .clock #state{display:none}header .clock{padding:5px 9px}}
+@media(min-width:981px) and (max-width:1180px){.lname{display:none}}
+@media(max-width:980px){nav{display:none}.hright{margin-inline-start:auto}}
