@@ -138,7 +138,7 @@ markLang(sel.value);
     var p = Math.min(Math.max(window.scrollY / (hero.offsetHeight * 0.55), 0), 1);
     return 1 - p;
   }
-  function paint(){ s.style.setProperty("--o", cur.toFixed(4)); }
+  function paint(){ hero.style.setProperty("--o", cur.toFixed(4)); }
   function step(){
     var d = target - cur;
     if (Math.abs(d) < 0.001) { cur = target; paint(); raf = null; return; }

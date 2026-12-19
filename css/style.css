@@ -131,7 +131,7 @@ h2{margin-bottom:6px}
 /* ===== Accueil : porte vitrée plein écran (s'ouvre en haut de page, se ferme en descendant) ===== */
 .hero{position:relative;overflow:hidden;min-height:540px;display:flex;align-items:center}
 .hero .wrap{width:100%}
-.doors{--o:0;position:absolute;inset:0;z-index:5;pointer-events:none}
+.doors{position:absolute;inset:0;z-index:5;pointer-events:none}
 .door{position:absolute;top:0;bottom:0;width:50.2%;overflow:hidden;background:linear-gradient(135deg,#f5f8f9,#c3cfd3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),0 0 30px rgba(0,0,0,.35)}
 .door::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 2px,rgba(0,0,0,.03) 2px 4px)}
 .door::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.42) 50%,transparent 64%)}
@@ -185,3 +185,17 @@ header .clock b{font-size:1rem}
 .cbtn.prev{inset-inline-start:-14px}.cbtn.next{inset-inline-end:-14px}
 [dir="rtl"] .cbtn svg{transform:scaleX(-1)}
 @media(max-width:700px){.cbtn{display:none}}
+
+/* ===== Accueil : photo de la vraie salle de soin, révélée quand la porte s'ouvre ===== */
+.hero{--o:0;min-height:clamp(560px,84vh,700px);background:#101413}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;background:url(../images/salle-de-soin.jpg) 60% 52%/cover no-repeat;transform:scale(calc(1.09 - .09 * var(--o)))}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(12,15,14,.92) 0%,rgba(12,15,14,.78) 34%,rgba(12,15,14,.28) 62%,rgba(12,15,14,.05) 100%),linear-gradient(0deg,rgba(12,15,14,.55),transparent 38%)}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{max-width:640px;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.hero p{text-shadow:0 1px 12px rgba(0,0,0,.55)}
+.doors{z-index:5}
+[dir="rtl"] .hero::after{background:linear-gradient(270deg,rgba(12,15,14,.92) 0%,rgba(12,15,14,.78) 34%,rgba(12,15,14,.28) 62%,rgba(12,15,14,.05) 100%),linear-gradient(0deg,rgba(12,15,14,.55),transparent 38%)}
+@media(max-width:700px){
+  .hero::before{background-image:url(../images/salle-de-soin-mobile.jpg);background-position:64% center}
+  .hero::after{background:linear-gradient(180deg,rgba(12,15,14,.9) 0%,rgba(12,15,14,.62) 55%,rgba(12,15,14,.3) 100%)}
+}
