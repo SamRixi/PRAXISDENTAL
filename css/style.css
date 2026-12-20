@@ -211,3 +211,13 @@ header .clock b{font-size:1rem}
 .results img{width:203px;max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
 #cabinet .note{font-size:.8rem;color:var(--muted);margin-bottom:16px}
 @media(max-width:760px){#cabinet .about{grid-template-columns:1fr;gap:24px}.about-photo{max-width:260px;margin:0 auto}}
+
+/* ===== Barre « Appeler / WhatsApp » toujours visible sur téléphone ===== */
+.callbar{display:none}
+@media(max-width:700px){
+  .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(24,27,26,.96);border-top:3px solid #2f9e92;backdrop-filter:blur(8px)}
+  .callbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 10px;border-radius:999px;font-weight:700;font-size:1.05rem;text-decoration:none;color:#fff}
+  .callbar .c-call{background:#2f9e92}
+  .callbar .c-wa{background:#1fa855}
+  body{padding-bottom:84px}
+}

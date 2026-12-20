@@ -42,7 +42,7 @@ var DICT = {
 "Accueil":["Home","الرئيسية"],"Nos soins":["Our care","علاجاتنا"],"Horaires":["Hours","أوقات العمل"],"Plan":["Map","الموقع"],"Contact":["Contact","اتصل بنا"],
 "Prendre RDV":["Book now","احجز موعدًا"],"Prendre rendez-vous":["Book an appointment","احجز موعدًا"],
 "Des soins dentaires attentifs, dans un cadre rassurant.":["Attentive dental care in a reassuring setting.","رعاية أسنان دقيقة في جوّ مريح."],
-"Cabinet dentaire du Docteur Rimouche Merouane à Alger. Prévention, soins et esthétique pour toute la famille.":["Dental practice of Dr Rimouche Merouane in Algiers. Prevention, care and aesthetics for the whole family.","عيادة الدكتور ريموش مروان لطب الأسنان بالجزائر العاصمة. وقاية وعلاج وتجميل لكل العائلة."],
+"Cabinet dentaire du Docteur Rimouche Merouane à Birkhadem, Alger. Prévention, soins et esthétique pour toute la famille.":["Dental practice of Dr Rimouche Merouane in Birkhadem, Algiers. Prevention, care and aesthetics for the whole family.","عيادة الدكتور ريموش مروان لطب الأسنان ببئر خادم، الجزائر العاصمة. وقاية وعلاج وتجميل لكل العائلة."],
 "Nos soins":["Our care","علاجاتنا"],
 "Une prise en charge complète, expliquée étape par étape.":["Complete care, explained step by step.","رعاية شاملة مع شرح كل خطوة."],
 "Consultation et détartrage":["Check-up and scaling","الفحص وتنظيف الأسنان"],
@@ -103,7 +103,8 @@ var DICT = {
 "Impossible d’enregistrer la demande pour le moment. Envoyez-la par WhatsApp.":["Could not save your request right now. Please send it by WhatsApp.","تعذّر تسجيل الطلب حاليًا. أرسلوه عبر واتساب."],
 "Vérifiez votre nom et votre téléphone.":["Please check your name and phone number.","تحققوا من الاسم ورقم الهاتف."],
 "Confirmer aussi par WhatsApp":["Also confirm on WhatsApp","أكّدوا أيضًا عبر واتساب"],
-"Envoyer par WhatsApp":["Send on WhatsApp","إرسال عبر واتساب"]
+"Envoyer par WhatsApp":["Send on WhatsApp","إرسال عبر واتساب"],
+"Appeler":["Call","اتصل"]
 };
 var PH = {"Votre nom":["Your name","اسمكم"],"Motif (douleur, détartrage…)":["Reason (pain, scaling…)","السبب (ألم، تنظيف…)"]};
 var LANG = "fr";
@@ -112,7 +113,7 @@ function applyLang(l){
   LANG = l;
   document.documentElement.lang = l;
   document.documentElement.dir = l==="ar" ? "rtl" : "ltr";
-  document.querySelectorAll("nav a,.hero h1,.hero p,.hero .btn,.btn-pill,h2,.sub,.card h3,.card p,.scard h3,.scard p,#cabinet p,#cabinet .btn,td,#send,.contact .btn").forEach(function(el){
+  document.querySelectorAll("nav a,.hero h1,.hero p,.hero .btn,.btn-pill,h2,.sub,.card h3,.card p,.scard h3,.scard p,#cabinet p,#cabinet .btn,.callbar span,td,#send,.contact .btn").forEach(function(el){
     if(!el.dataset.fr) el.dataset.fr = el.textContent.trim();
     el.textContent = tr(el.dataset.fr);
   });
